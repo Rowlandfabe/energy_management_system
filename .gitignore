@@ -1,0 +1,23 @@
+# Large downloaded files (re-create them with 01_download_data.py)
+data/raw/
+# Python cache and virtual environment
+__pycache__/
+.venv/
+*.pyc
+# Trained models (about 40 MB; re-create them with 03_train_models.py)
+models/*.joblib
+
+# Database and prepared data (re-create them with 02_prepare_data.py and 04_stream.py)
+data/energy.db
+data/energy.db-*
+data/processed/
+
+# Usability study responses: kept off GitHub (ethics approval 039493: stored on University storage, deleted after assessment)
+docs/usability/sus_responses.csv
+docs/usability/task_results.csv
+docs/usability/session_times.csv
+*.xlsx
+
+# Test cache and temporary Office files
+.pytest_cache/
+~$*

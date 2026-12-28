@@ -1,0 +1,13 @@
+{
+  "chosen_feature_set": "6. Selected: importance threshold",
+  "features": [
+    "day_of_week",
+    "is_holiday",
+    "kwh_same_hour_yesterday",
+    "kwh_same_hour_last_week",
+    "kwh_same_hour_4wk_avg",
+    "busier_than_last_week_ratio",
+    "is_building_open"
+  ],
+  "decided_on": "13/12/2026"
+}

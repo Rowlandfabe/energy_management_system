@@ -1,0 +1,37 @@
+version,type,size_pct,injected,detected,median_delay_hours,detection_rate_pct
+Iteration 1 (9 original features),daytime,10,118,20,2.5,16.9
+Iteration 1 (9 original features),daytime,20,118,90,2.0,76.3
+Iteration 1 (9 original features),daytime,30,118,112,2.0,94.9
+Iteration 1 (9 original features),daytime,50,118,117,2.0,99.2
+Iteration 1 (9 original features),overnight,10,119,8,4.0,6.7
+Iteration 1 (9 original features),overnight,20,119,45,2.0,37.8
+Iteration 1 (9 original features),overnight,30,119,71,2.0,59.7
+Iteration 1 (9 original features),overnight,50,119,101,2.0,84.9
+Iteration 1 (9 original features),weekend,10,114,18,4.0,15.8
+Iteration 1 (9 original features),weekend,20,114,53,2.0,46.5
+Iteration 1 (9 original features),weekend,30,114,79,2.0,69.3
+Iteration 1 (9 original features),weekend,50,114,105,2.0,92.1
+Iteration 2 (7 features),daytime,10,116,20,2.0,17.2
+Iteration 2 (7 features),daytime,20,116,87,2.0,75.0
+Iteration 2 (7 features),daytime,30,116,112,2.0,96.6
+Iteration 2 (7 features),daytime,50,116,116,2.0,100.0
+Iteration 2 (7 features),overnight,10,119,10,4.5,8.4
+Iteration 2 (7 features),overnight,20,119,41,2.0,34.5
+Iteration 2 (7 features),overnight,30,119,69,2.0,58.0
+Iteration 2 (7 features),overnight,50,119,101,2.0,84.9
+Iteration 2 (7 features),weekend,10,116,19,2.0,16.4
+Iteration 2 (7 features),weekend,20,116,58,2.0,50.0
+Iteration 2 (7 features),weekend,30,116,84,2.0,72.4
+Iteration 2 (7 features),weekend,50,116,107,2.0,92.2
+Iteration 2 (7 features) + open/closed error,daytime,10,117,18,2.0,15.4
+Iteration 2 (7 features) + open/closed error,daytime,20,117,76,2.0,65.0
+Iteration 2 (7 features) + open/closed error,daytime,30,117,105,2.0,89.7
+Iteration 2 (7 features) + open/closed error,daytime,50,117,116,2.0,99.1
+Iteration 2 (7 features) + open/closed error,overnight,10,119,15,4.0,12.6
+Iteration 2 (7 features) + open/closed error,overnight,20,119,59,2.0,49.6
+Iteration 2 (7 features) + open/closed error,overnight,30,119,91,2.0,76.5
+Iteration 2 (7 features) + open/closed error,overnight,50,119,111,2.0,93.3
+Iteration 2 (7 features) + open/closed error,weekend,10,114,24,3.0,21.1
+Iteration 2 (7 features) + open/closed error,weekend,20,114,71,2.0,62.3
+Iteration 2 (7 features) + open/closed error,weekend,30,114,93,2.0,81.6
+Iteration 2 (7 features) + open/closed error,weekend,50,114,108,2.0,94.7

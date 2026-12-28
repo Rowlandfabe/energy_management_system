@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#fff;color:#333;width:1200px}
+.box{border:2px solid #777;border-radius:6px;background:#f4f4f2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#444;padding:8px;box-sizing:border-box}
+.wrap{padding:18px;display:grid;gap:14px}
+.hdr{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.k{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mid{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+.lbl{font-size:11px;font-weight:bold;color:#fff;background:#666;border-radius:3px;padding:2px 6px;margin-bottom:6px;display:inline-block}
+.col{flex-direction:column}
+.line{width:100%;border-top:1px dashed #999;margin:5px 0}
+</style></head><body><div class="wrap">
+<div class="hdr"><div class="box col" style="height:70px;align-items:flex-start"><b>Title: University Building Energy Dashboard</b><span>Subtitle: simulated real-time replay, data source</span></div>
+<div class="box col" style="height:70px"><b>Simulated clock</b><span>[Mode: live / full-year replay]</span></div></div>
+<div class="k">
+<div class="box col" style="height:90px"><b>KPI 1</b>Using now (kWh)<br><small>expected this hour</small></div>
+<div class="box col" style="height:90px"><b>KPI 2</b>Used today (kWh)</div>
+<div class="box col" style="height:90px"><b>KPI 3</b>Cost today (£)<br><small>price assumption</small></div>
+<div class="box col" style="height:90px"><b>KPI 4</b>Carbon today (kg CO2e)<br><small>carbon factor</small></div>
+<div class="box col" style="height:90px;border-color:#b33"><b>KPI 5</b>Active alerts<br><small>red border when &gt; 0</small></div></div>
+<div class="mid">
+<div class="box col" style="height:360px;align-items:stretch;justify-content:flex-start"><div><span class="lbl">DESCRIPTIVE + PREDICTIVE</span> <b>Actual vs predicted, last 48 h</b><span style="float:right">[Building ▼]</span></div>
+<svg width="100%" height="270" viewBox="0 0 600 270"><rect x="30" y="10" width="560" height="230" fill="none" stroke="#999"/>
+<polyline points="30,200 90,190 140,120 200,80 260,90 320,180 380,200 440,130 500,85 560,100 590,170" fill="none" stroke="#555" stroke-width="3"/>
+<polyline points="30,205 90,195 140,125 200,90 260,95 320,185 380,205 440,135 500,95 560,105 590,175" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="500" cy="85" r="7" fill="#b33"/><text x="35" y="262" font-size="13" fill="#555">solid = actual, dashed = predicted, red dot = high hour</text></svg></div>
+<div class="box col" style="height:360px;align-items:stretch;justify-content:flex-start"><div><span class="lbl">PRESCRIPTIVE</span> <b>Alerts and recommended actions</b><span style="float:right">[☐ this building only]</span></div>
+<div class="box col" style="height:95px;margin-top:10px;border-left:6px solid #b33;align-items:flex-start;text-align:left">⚠ Building name &nbsp; [Ongoing/Ended]<br><small>Reason: used X kWh vs Y expected (+Z%), when, out of hours</small><small><b>Recommended action:</b> rule-based advice</small><small>Extra use: kWh, £, kg CO2e</small></div>
+<div class="box col" style="height:95px;margin-top:10px;border-left:6px solid #b33;align-items:flex-start;text-align:left">⚠ Alert 2 ...</div>
+<div class="box" style="height:60px;margin-top:10px">(scrolls: most recent 15 alerts)</div></div></div>
+<div class="box col" style="height:200px;align-items:stretch;justify-content:flex-start"><div><span class="lbl">DESCRIPTIVE</span> <b>All buildings</b><span style="float:right"><small>click a row to show it in the chart</small></span></div>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);font-size:12px;margin-top:10px;gap:4px;text-align:left"><b>Building</b><b>Now</b><b>Expected</b><b>Today</b><b>Today per m²</b><b>Cost</b><b>CO2</b><b>Status</b>
+<span>Name</span><span>kWh</span><span>kWh</span><span>kWh</span><span>kWh/m²</span><span>£</span><span>kg</span><span>✓ Normal</span>
+<span>Name</span><span>kWh</span><span>kWh</span><span>kWh</span><span>kWh/m²</span><span>£</span><span>kg</span><span style="color:#b33">⚠ Alert</span>
+<span>… 10 rows</span></div></div>
+<div class="box" style="height:40px">Footer: data source, model, price and carbon assumptions, "recommendations are advisory"</div>
+</div></body></html>

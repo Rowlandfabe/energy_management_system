@@ -1,0 +1,40 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, splines=spline, newrank=true];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, color="#52514e", fillcolor="#fcfcfb", penwidth=1.1, margin="0.15,0.08"];
+  edge  [color="#52514e", arrowsize=0.7, fontname="Helvetica", fontsize=8.5, fontcolor="#52514e"];
+
+  subgraph cluster_data { label="1. Data preparation (offline)"; style="rounded,dashed"; color="#b9b8b3"; fontcolor="#52514e";
+    bdg2 [label="BDG2 files\n(electricity, weather,\nmetadata)", shape=cylinder, fillcolor="#eaf2fc"];
+    s01 [label="01_download_data.py"];
+    s02 [label="02_prepare_data.py\nselect 10 buildings, clean,\nfix dates, join weather"];
+    clean [label="Cleaned hourly\ndataset (CSV)", shape=cylinder, fillcolor="#eaf2fc"];
+    bdg2 -> s01 -> s02 -> clean;
+  }
+  subgraph cluster_model { label="2. Prediction modelling (offline)"; style="rounded,dashed"; color="#b9b8b3"; fontcolor="#52514e";
+    feat [label="features.py\noriginal + engineered\nfeatures"];
+    s03 [label="03_train_models.py\nrandom forest per building\n(train 2016, test 2017)"];
+    s05 [label="05_feature_engineering.py\nwith vs without\nfeature engineering"];
+    models [label="Trained models\n(.joblib) + normal error", shape=cylinder, fillcolor="#eaf2fc"];
+    feat -> s03 -> models; feat -> s05;
+  }
+  subgraph cluster_rt { label="3. Real-time back end (started by run.py)"; style="rounded,dashed"; color="#b9b8b3"; fontcolor="#52514e";
+    s04 [label="replay.py\nsimulated feed: 2017\nreplayed, 1 hour / 2 s", fillcolor="#eaf2fc"];
+    meters [label="Live meters or BMS\n(send_live_readings.py\nsimulates them)", shape=box, style="rounded,dashed,filled", fillcolor="#fcfcfb"];
+    eng [label="engine.py\ncheck, predict (predictive),\nstore, update alerts", fillcolor="#fdece4"];
+    al [label="alerts.py\ndetect abnormal use,\nrecommend action,\ncost and CO2\n(prescriptive)", fillcolor="#fdece4"];
+    db [label="SQLite database\nbuildings | readings |\nalerts | stream_status", shape=cylinder, fillcolor="#eaf2fc"];
+    s04 -> eng; eng -> al [dir=both]; eng -> db [xlabel=" insert"];
+  }
+  subgraph cluster_web { label="4. Web dashboard"; style="rounded,dashed"; color="#b9b8b3"; fontcolor="#52514e";
+    app [label="app.py (Flask)\npages: dashboard, alert history\nJSON API + CSV export\nPOST /api/ingest (live input)"];
+    ui [label="Browser: HTML, CSS,\nJavaScript + Chart.js\nrefreshes every 2 s\n(descriptive, predictive,\nprescriptive views)", fillcolor="#eaf2fc"];
+    user [label="Energy manager", shape=ellipse];
+    app -> ui [xlabel="JSON"]; ui -> user;
+  }
+  clean -> feat;
+  clean -> s04;
+  models -> eng;
+  meters -> app [xlabel=" HTTP POST", style=dashed];
+  app -> eng [xlabel=" live readings", style=dashed];
+  db -> app [xlabel="SQL queries"];
+}

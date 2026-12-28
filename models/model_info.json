@@ -1,0 +1,114 @@
+{
+  "features": [
+    "day_of_week",
+    "is_holiday",
+    "kwh_same_hour_yesterday",
+    "kwh_same_hour_last_week",
+    "kwh_same_hour_4wk_avg",
+    "busier_than_last_week_ratio",
+    "is_building_open"
+  ],
+  "trained_on": "2016-01-01 00:00 to 2016-12-31 23:00",
+  "buildings": {
+    "Wolf_education_Cheryl": {
+      "short_name": "Cheryl",
+      "model_file": "Wolf_education_Cheryl.joblib",
+      "normal_error_std_kwh": 9.72,
+      "normal_error_open_kwh": 14.1,
+      "normal_error_closed_kwh": 6.47,
+      "train_mean_kwh": 135.72,
+      "test_CVRMSE_pct": 11.3,
+      "test_NMBE_pct": 1.2
+    },
+    "Wolf_education_Clarissa": {
+      "short_name": "Clarissa",
+      "model_file": "Wolf_education_Clarissa.joblib",
+      "normal_error_std_kwh": 2.58,
+      "normal_error_open_kwh": 3.33,
+      "normal_error_closed_kwh": 2.11,
+      "train_mean_kwh": 53.8,
+      "test_CVRMSE_pct": 7.2,
+      "test_NMBE_pct": 0.5
+    },
+    "Wolf_education_Dorris": {
+      "short_name": "Dorris",
+      "model_file": "Wolf_education_Dorris.joblib",
+      "normal_error_std_kwh": 11.13,
+      "normal_error_open_kwh": 13.75,
+      "normal_error_closed_kwh": 9.54,
+      "train_mean_kwh": 311.93,
+      "test_CVRMSE_pct": 4.5,
+      "test_NMBE_pct": -0.7
+    },
+    "Wolf_education_Joaquin": {
+      "short_name": "Joaquin",
+      "model_file": "Wolf_education_Joaquin.joblib",
+      "normal_error_std_kwh": 2.85,
+      "normal_error_open_kwh": 3.57,
+      "normal_error_closed_kwh": 2.4,
+      "train_mean_kwh": 70.76,
+      "test_CVRMSE_pct": 5.8,
+      "test_NMBE_pct": -0.4
+    },
+    "Wolf_education_Laurinda": {
+      "short_name": "Laurinda",
+      "model_file": "Wolf_education_Laurinda.joblib",
+      "normal_error_std_kwh": 12.96,
+      "normal_error_open_kwh": 16.75,
+      "normal_error_closed_kwh": 10.54,
+      "train_mean_kwh": 229.82,
+      "test_CVRMSE_pct": 12.0,
+      "test_NMBE_pct": 3.4
+    },
+    "Wolf_education_Loren": {
+      "short_name": "Loren",
+      "model_file": "Wolf_education_Loren.joblib",
+      "normal_error_std_kwh": 13.76,
+      "normal_error_open_kwh": 17.38,
+      "normal_error_closed_kwh": 11.49,
+      "train_mean_kwh": 238.11,
+      "test_CVRMSE_pct": 7.8,
+      "test_NMBE_pct": 0.6
+    },
+    "Wolf_education_Tammie": {
+      "short_name": "Tammie",
+      "model_file": "Wolf_education_Tammie.joblib",
+      "normal_error_std_kwh": 4.32,
+      "normal_error_open_kwh": 5.7,
+      "normal_error_closed_kwh": 3.43,
+      "train_mean_kwh": 82.67,
+      "test_CVRMSE_pct": 6.4,
+      "test_NMBE_pct": -0.4
+    },
+    "Wolf_education_Tori": {
+      "short_name": "Tori",
+      "model_file": "Wolf_education_Tori.joblib",
+      "normal_error_std_kwh": 31.63,
+      "normal_error_open_kwh": 40.74,
+      "normal_error_closed_kwh": 25.83,
+      "train_mean_kwh": 396.34,
+      "test_CVRMSE_pct": 9.1,
+      "test_NMBE_pct": 1.9
+    },
+    "Wolf_education_Ursula": {
+      "short_name": "Ursula",
+      "model_file": "Wolf_education_Ursula.joblib",
+      "normal_error_std_kwh": 13.23,
+      "normal_error_open_kwh": 17.97,
+      "normal_error_closed_kwh": 10.02,
+      "train_mean_kwh": 151.84,
+      "test_CVRMSE_pct": 13.8,
+      "test_NMBE_pct": 2.6
+    },
+    "Wolf_education_Vivian": {
+      "short_name": "Vivian",
+      "model_file": "Wolf_education_Vivian.joblib",
+      "normal_error_std_kwh": 8.1,
+      "normal_error_open_kwh": 10.64,
+      "normal_error_closed_kwh": 6.45,
+      "train_mean_kwh": 71.18,
+      "test_CVRMSE_pct": 13.8,
+      "test_NMBE_pct": -0.4
+    }
+  }
+}

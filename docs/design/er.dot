@@ -1,0 +1,42 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.6];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [color="#52514e", arrowhead=crow, arrowtail=tee, dir=both, fontname="Helvetica", fontsize=9];
+  buildings [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#52514e">
+    <tr><td bgcolor="#eaf2fc" colspan="2"><b>buildings</b></td></tr>
+    <tr><td align="left"><u>building_id</u></td><td align="left">TEXT PK</td></tr>
+    <tr><td align="left">short_name</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">building_use</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">floor_area_m2</td><td align="left">REAL</td></tr>
+    <tr><td align="left">normal_error_open_kwh</td><td align="left">REAL</td></tr>
+    <tr><td align="left">normal_error_closed_kwh</td><td align="left">REAL</td></tr></table>>];
+  readings [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#52514e">
+    <tr><td bgcolor="#eaf2fc" colspan="2"><b>readings</b></td></tr>
+    <tr><td align="left"><u>timestamp</u></td><td align="left">TEXT PK</td></tr>
+    <tr><td align="left"><u>building_id</u></td><td align="left">TEXT PK, FK</td></tr>
+    <tr><td align="left">actual_kwh</td><td align="left">REAL</td></tr>
+    <tr><td align="left">predicted_kwh</td><td align="left">REAL</td></tr>
+    <tr><td align="left">air_temperature_c</td><td align="left">REAL</td></tr>
+    <tr><td align="left">cost_gbp</td><td align="left">REAL</td></tr>
+    <tr><td align="left">co2_kg</td><td align="left">REAL</td></tr>
+    <tr><td align="left">is_building_open</td><td align="left">INTEGER (0/1)</td></tr>
+    <tr><td align="left">is_high</td><td align="left">INTEGER (0/1)</td></tr></table>>];
+  alerts [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#52514e">
+    <tr><td bgcolor="#fdece4" colspan="2"><b>alerts</b></td></tr>
+    <tr><td align="left"><u>alert_id</u></td><td align="left">INTEGER PK</td></tr>
+    <tr><td align="left">building_id</td><td align="left">TEXT FK</td></tr>
+    <tr><td align="left">start_time, end_time</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">hours</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">actual_kwh, predicted_kwh</td><td align="left">REAL</td></tr>
+    <tr><td align="left">excess_kwh</td><td align="left">REAL</td></tr>
+    <tr><td align="left">excess_cost_gbp, excess_co2_kg</td><td align="left">REAL</td></tr>
+    <tr><td align="left">period</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">reason, recommendation</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">status</td><td align="left">TEXT</td></tr></table>>];
+  status [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" color="#52514e">
+    <tr><td bgcolor="#f3f2ee" colspan="2"><b>stream_status</b></td></tr>
+    <tr><td align="left"><u>key</u></td><td align="left">TEXT PK</td></tr>
+    <tr><td align="left">value</td><td align="left">TEXT</td></tr></table>>];
+  buildings -> readings [xlabel=" 1 : many "];
+  buildings -> alerts [xlabel=" 1 : many "];
+}

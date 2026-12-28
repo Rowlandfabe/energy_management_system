@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alert History - University Building Energy Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Alert history</h1>
+      <p class="subtitle">Every alert raised, with its reason, recommended action and extra cost &middot; <a href="/">Back to the dashboard</a></p>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <div class="filters">
+        <label>Building <select id="building"><option value="">All buildings</option></select></label>
+        <label>Period <select id="period"><option value="">Any time</option><option>out of hours</option><option>working hours</option></select></label>
+        <a id="download" class="button" href="/api/alerts.csv">Download CSV</a>
+        <span id="count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="history">
+          <thead><tr><th>Building</th><th>Start</th><th class="num">Hours</th><th>Period</th>
+            <th class="num">Extra kWh</th><th class="num">Extra cost</th><th>Reason and recommended action</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='alerts.js') }}"></script>
+</body>
+</html>

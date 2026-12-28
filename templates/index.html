@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Building Energy Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Header: title, simulated clock and replay status -->
+  <header class="top">
+    <div>
+      <h1>University Building Energy Dashboard</h1>
+      <p class="subtitle">Hourly electricity use, predictions and alerts for 10 university teaching buildings
+        &middot; <a href="/alerts">Alert history</a></p>
+    </div>
+    <div class="clock">
+      <span class="clock-label">Data time</span>
+      <span id="clock">waiting for data...</span>
+      <span id="mode" class="pill">not started</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Headline numbers for all buildings -->
+    <section class="kpis" aria-label="Headline numbers">
+      <div class="kpi">
+        <span class="kpi-label">Using now (all buildings)</span>
+        <span class="kpi-value" id="kpi-now">-</span>
+        <span class="kpi-note" id="kpi-now-note">&nbsp;</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Used today so far</span>
+        <span class="kpi-value" id="kpi-today">-</span>
+        <span class="kpi-note">since midnight</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Cost today</span>
+        <span class="kpi-value" id="kpi-cost">-</span>
+        <span class="kpi-note">at {{ price_pence }}p per kWh</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Carbon today</span>
+        <span class="kpi-value" id="kpi-co2">-</span>
+        <span class="kpi-note">at {{ co2_factor }} kg CO2e per kWh</span>
+      </div>
+      <div class="kpi kpi-alert">
+        <span class="kpi-label">Active alerts</span>
+        <span class="kpi-value" id="kpi-alerts">-</span>
+        <span class="kpi-note" id="kpi-alerts-note">&nbsp;</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Descriptive + predictive: actual vs predicted for one building -->
+      <section class="card chart-card">
+        <div class="card-head">
+          <div>
+            <span class="tag">Descriptive + Predictive</span>
+            <h2>Actual vs predicted use, last 48 hours</h2>
+          </div>
+          <label class="picker">Building
+            <select id="building-select"></select>
+          </label>
+        </div>
+        <div class="chart-wrap"><canvas id="usage-chart" aria-label="Actual and predicted electricity use" role="img"></canvas></div>
+        <p class="hint">Red dots mark hours that were much higher than predicted (the alert rule).</p>
+      </section>
+
+      <!-- Prescriptive: alerts and recommended actions -->
+      <section class="card alerts-card">
+        <div class="card-head">
+          <div>
+            <span class="tag tag-prescriptive">Prescriptive</span>
+            <h2>Alerts and recommended actions</h2>
+          </div>
+          <label class="picker small"><input type="checkbox" id="only-selected"> This building only</label>
+        </div>
+        <ul id="alert-list" class="alert-list"><li class="empty">No alerts yet.</li></ul>
+      </section>
+    </div>
+
+    <!-- Descriptive: all buildings side by side -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="tag">Descriptive</span>
+          <h2>All buildings</h2>
+        </div>
+        <span class="hint">Click a row to show that building in the chart.</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Building</th>
+              <th class="num">Now (kWh)</th>
+              <th class="num">Expected (kWh)</th>
+              <th class="num">Today (kWh)</th>
+              <th class="num">Today per m² (kWh)</th>
+              <th class="num">Cost today</th>
+              <th class="num">CO2 today (kg)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="building-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Descriptive + prescriptive: this week compared with last week -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag tag-prescriptive">Insights</span>
+            <h2>This week at a glance</h2>
+          </div>
+          <span class="hint">Last 7 days compared with the 7 days before</span>
+        </div>
+        <ul id="insight-list" class="insight-list"><li class="empty">Week-on-week comparisons appear after two weeks of data.</li></ul>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>Building</th><th class="num">This week (kWh)</th><th class="num">Change</th>
+              <th class="num">Used while closed</th><th class="num">Alerts</th></tr></thead>
+            <tbody id="insight-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Predictive: how accurate the model is -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <span class="tag">Predictive</span>
+            <h2>How accurate are the predictions?</h2>
+          </div>
+        </div>
+        <p class="hint" id="model-note">&nbsp;</p>
+        <div id="model-bars" class="model-bars"></div>
+      </section>
+    </div>
+
+    <section class="totals" id="year-totals"></section>
+  </main>
+
+  <footer>
+    Data: Building Data Genome Project 2 (Miller et al., 2020), Wolf site, 2017, replayed one hour at a time, or live meter readings sent to /api/ingest.
+    Predictions: random forest. Cost: {{ price_pence }}p per kWh (DESNZ, Q2 2026). Carbon: {{ co2_factor }} kg CO2e per kWh (DESNZ, 2025).
+    Recommendations are advisory; the energy manager decides what to do.
+  </footer>
+
+  <script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
